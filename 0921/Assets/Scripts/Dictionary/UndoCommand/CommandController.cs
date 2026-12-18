@@ -12,35 +12,10 @@ public class CommandController : MonoBehaviour
     [SerializeField] private ICommand _cLeft => GetComponent<CLeft>();    
 
     private Stack<ICommand> _moveStack = new();
-    private ICommand _moveAction;
-
-    //private Stack<Action> _moveStack = new();
-    //private event Action _moveAction;
+    //private ICommand _moveAction;
 
     private KeyCode _undo => KeyCode.Z;
-
-    //private void OnEnable()
-    //{
-    //    BindMoveEvent();
-    //}
-
-    //private void OnDisable()
-    //{
-    //    UnbindMoveEvent();
-    //}
-
-    //private void BindMoveEvent()
-    //{
-    //    _moveAction += InputC;
-    //    _moveAction += Undo;
-    //}
-
-    //private void UnbindMoveEvent()
-    //{
-    //    _moveAction -= InputC;
-    //    _moveAction -= Undo;
-    //}
-
+        
     private void Update()
     {
         InputUndo();
@@ -73,10 +48,8 @@ public class CommandController : MonoBehaviour
 
     private void InputCommand(ICommand _command)
     {
-        ICommand move = _command;
-        move.Execute(_moveValue);
-        //_moveStack.Push(_moveAction);
-        _moveStack.Push(move);
+        _command.Execute(_moveValue);
+        _moveStack.Push(_command);
     }
 
     private void InputUndo()
